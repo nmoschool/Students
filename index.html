@@ -1,525 +1,473 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ملفات مدرسة تحفيظ القرآن الابتدائية بالبجادية 📂</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملفات مدرسة تحفيظ القرآن الابتدائية بالبجادية</title>
+<meta name="description" content="ملفات وجداول واختبارات مدرسة تحفيظ القرآن الابتدائية بالبجادية. اختر الصف لعرض ملفاته.">
+<meta name="theme-color" content="#064e3b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=El+Messiri:wght@600;700&display=swap">
+<style>
+:root{--bg:#fff;--soft:#eef4f1;--ink:#12302a;--mute:#4d655f;--line:#d6e2dd;--green:#0b6b51;--red:#b3261e;--gold:#c5a059}
+:root.dark{--bg:#0a1f1a;--soft:#12302a;--ink:#eef6f2;--mute:#a9c2ba;--line:#2d5248;--green:#7fd3b4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Almarai,Tahoma,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,.num{font-family:'El Messiri',Almarai,sans-serif;font-weight:600;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-    <style>
-        :root {
-            --primary-color: #064e3b; --accent-color: #c5a059; --bg-color: #f8fafc;        
-            --panel-bg: #ffffff; --border-color: #e2e8f0; --text-color: #1e293b;      
-            --light-text: #64748b; --hover-bg: #f1f5f9; --glass-bg: rgba(255, 255, 255, 0.7);
-            --shadow-elevation: 0 10px 25px rgba(0, 0, 0, 0.05);
-        }
+header{background:#064e3b;color:#fff;padding:16px 0 24px;border-radius:0 0 28px 28px}
+header .wrap{display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.pill{height:44px;padding:0 16px;border:1px solid #5d8f80;border-radius:22px;background:#0a5d47;color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.pill.round{width:44px;padding:0;justify-content:center}
+.logo{color:#f0d9a3;width:40px;height:40px}
+header h1{font-size:30px;line-height:1.3}
+header p{margin:-8px 0 0;font-size:17px;color:#e3f0eb}
+.search{display:flex;align-items:center;gap:10px;background:#fff;color:#12302a;border-radius:16px;padding:0 16px;height:52px}
+.search:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.search svg{color:#0b6b51}
+.search input{flex:1;height:48px;border:0;background:none;font-size:16px;outline:0}
+.search input::placeholder{color:#4d655f;opacity:1}
 
-        body.dark-mode {
-            --bg-color: #0f172a; --panel-bg: #1e293b; --border-color: #334155;
-            --text-color: #f1f5f9; --light-text: #94a3b8; --hover-bg: #334155;
-            --glass-bg: rgba(30, 41, 59, 0.8);
-        }
+main{padding-block:22px 32px}
+h2{font-size:21px;margin-bottom:12px}
+section+section{margin-top:26px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grade{border:0;border-radius:20px;background:var(--soft);padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.grade .num{font-size:46px;line-height:1.1;font-weight:700;color:var(--green)}
+.grade b,.sect b{font-weight:800;line-height:1.4}
+.grade small,.sect small,.file small{font-size:13px;color:var(--mute)}
+.sects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sect{border:1.5px solid var(--line);border-radius:18px;background:none;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;font-size:15px}
+.sect svg{width:26px;height:26px;color:var(--green);stroke-width:1.8}
+.notice{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:15px}
 
-        body { font-family: "Almarai", sans-serif; margin: 0; background-color: var(--bg-color); color: var(--text-color); display: flex; min-height: 100vh; transition: 0.3s ease; }
-        .container { display: flex; width: 100%; flex-grow: 1; }
+.chips,.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-size:14px;font-weight:700}
+.chip[aria-pressed=true]{background:#064e3b;color:#fff;border-color:#5d8f80}
+.btn{min-height:48px;padding:8px 18px;border:0;border-radius:16px;background:var(--gold);color:#1d1503;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.plain{background:none;color:var(--ink);border:1.5px solid var(--line);font-weight:700}
+.btn.red{background:var(--red);color:#fff}
+.tools .btn{flex:1 1 150px}
+.file{border-bottom:1px solid var(--line);padding:8px 0}
+.file .r{display:flex;align-items:center;gap:6px}
+.open{flex:1;min-height:60px;border:0;background:none;padding:4px 0;display:flex;align-items:center;gap:12px;text-align:right;color:inherit;text-decoration:none}
+.badge{flex:none;width:48px;height:52px;border-radius:8px 16px 8px 8px;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.open .t{flex:1;display:flex;flex-direction:column;gap:2px}
+.open b{font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.star{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0;color:#a8803a}
+.star[aria-pressed=true] svg{fill:var(--gold)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 4px}
+.acts button{height:44px;border:0;border-radius:12px;background:var(--soft);font-size:14px;font-weight:700}
+.acts .red{background:var(--red);color:#fff}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+.empty .btn{margin-top:16px}
+.spin{width:34px;height:34px;margin:0 auto 12px;border:4px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 
-        .sidebar {
-            width: 380px; background-color: var(--panel-bg); border-left: 1px solid var(--border-color);
-            display: flex; flex-direction: column; box-shadow: var(--shadow-elevation);
-            position: sticky; top: 0; height: 100vh; z-index: 100;
-        }
+.vbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;gap:10px;padding:12px 0}
+#viewer h1{font-size:24px;line-height:1.4;margin:4px 0 14px;overflow-wrap:anywhere}
+.stage{background:var(--soft);border-radius:16px;padding:8px;min-height:240px}
+.stage img,.stage video{display:block;max-width:100%;margin:0 auto;border-radius:8px}
+.stage video,.stage audio{width:100%}
+.stage iframe{display:block;width:100%;height:75vh;border:0;border-radius:8px;background:#fff}
+.pg{background:#fff;margin:0 auto 8px;border-radius:4px;overflow:hidden}
+.pg canvas{display:block;width:100%;height:100%}
 
-        .sidebar-header { 
-            background-color: var(--primary-color); padding: 25px; color: white; 
-            border-bottom: 3px solid var(--accent-color); position: relative; overflow: hidden;
-        }
-
-        .header-pattern { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; opacity: 0.15; }
-        .square { position: absolute; background: var(--accent-color); transform: rotate(45deg); animation: rotateAndFade 8s infinite ease-in-out; }
-        @keyframes rotateAndFade { 0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.3; } 50% { transform: rotate(225deg) scale(1.2); opacity: 0.8; } }
-        .sq1 { width: 40px; height: 40px; top: 10%; left: 10%; } .sq2 { width: 60px; height: 60px; top: 50%; left: 80%; }
-
-        .controls-group {
-            display: flex; align-items: center; gap: 15px; padding: 8px 15px;
-            border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(5px);
-            width: fit-content; margin: 0 auto; position: relative; z-index: 2;
-        }
-        .control-icon-btn { cursor: pointer; transition: 0.3s; font-size: 1.1em; color: var(--accent-color); }
-        .separator { width: 1px; height: 15px; background: var(--accent-color); opacity: 0.3; }
-
-        .admin-controls { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
-
-        .side-input {
-            width: 100%; padding: 12px 15px; border: 1px solid var(--border-color);
-            border-radius: 12px; background: var(--glass-bg); color: var(--text-color); 
-            font-family: inherit; transition: 0.3s; box-sizing: border-box; outline: none;
-        }
-
-        .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 20px 15px; }
-        .folder-item {
-            background: var(--hover-bg); border: 1px solid var(--border-color);
-            padding: 12px 8px; border-radius: 12px; cursor: pointer; text-align: center;
-            font-size: 0.85em; font-weight: bold; transition: 0.2s;
-            display: flex; align-items: center; gap: 8px; justify-content: center;
-        }
-        .folder-item i { color: var(--accent-color); } 
-        .folder-item:hover, .folder-item.active { background: var(--accent-color); color: white; }
-        .folder-full { grid-column: span 2; }
-
-        .upload-btn {
-            width: 100%; padding: 15px; border: none; border-radius: 15px;
-            cursor: pointer; font-weight: bold; font-family: inherit;
-            background: linear-gradient(135deg, var(--accent-color), #a38145);
-            color: white; box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
-            display: none; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;
-        }
-
-        .file-list-container { overflow-y: auto; flex-grow: 1; }
-        .file-row { cursor: pointer; border-bottom: 1px solid var(--border-color); transition: 0.2s; position: relative; }
-        .file-row:hover { background-color: var(--hover-bg); }
-        .file-row.active { background-color: rgba(197, 160, 89, 0.1); border-right: 5px solid var(--accent-color); }
-        
-        .file-info { display: flex; flex-direction: column; padding: 15px 15px 15px 110px; }
-        .file-info .name { font-weight: 700; font-size: 0.92em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .row-actions { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); display: flex; gap: 12px; align-items: center; }
-        .row-actions i { cursor: pointer; transition: 0.2s; font-size: 1.1em; opacity: 0.8; }
-
-        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(11, 21, 40, 0.8); backdrop-filter: blur(8px); }
-        .modal-content { 
-            background: var(--panel-bg); margin: 10% auto; padding: 35px; width: 90%; max-width: 420px; 
-            border-radius: 25px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-            animation: slideUp 0.4s ease;
-        }
-
-        .main-content { flex-grow: 1; padding: 25px; display: flex; flex-direction: column; background-color: var(--bg-color); }
-        .viewer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;}
-        #viewer { flex-grow: 1; background: #e2e8f0; border-radius: 20px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
-        iframe, video, img { width: 100%; height: 100%; border: none; background: white; }
-
-        .audio-player-container, .unsupported-container {
-            text-align: center; background: var(--panel-bg); padding: 40px; border-radius: 25px; 
-            box-shadow: var(--shadow-elevation); width: 80%; max-width: 400px;
-        }
-
-        @media (max-width: 768px) { .sidebar { width: 100%; height: auto; position: static; } #viewer { min-height: 450px; } .container { flex-direction: column; } }
-    </style>
+footer{text-align:center;padding:0 16px 28px;font-size:13px;color:var(--mute)}
+footer button{display:block;min-height:44px;margin:0 auto 14px;padding:0 20px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:14px;font-weight:700;color:var(--ink)}
+dialog{border:0;border-radius:24px;padding:24px 20px;width:min(420px,calc(100% - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(3,20,16,.65)}
+dialog h2{margin-bottom:8px}
+dialog p{margin:0 0 14px;overflow-wrap:anywhere}
+dialog label{display:block;margin-bottom:14px;font-weight:700}
+dialog input:not([type=checkbox]),dialog select{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px;font-weight:400}
+dialog .ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+dialog .ck input{width:22px;height:22px;flex:none;accent-color:#0b6b51}
+dialog .row{display:flex;gap:10px}
+dialog .row .btn{flex:1}
+.up{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.up label{margin-bottom:6px}.up small{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}.up .warn{color:var(--ink);font-weight:700;margin-top:4px}
+dialog input:read-only:not([type=checkbox]){background:var(--soft)}
+.err{color:var(--red);font-weight:700}
+.dark .err{color:#ffb4ab}
+#toast{position:fixed;z-index:20;bottom:20px;right:16px;left:16px;max-width:480px;margin:0 auto;background:#12302a;color:#fff;border:1px solid #5d8f80;border-radius:16px;padding:14px 18px;text-align:center;font-size:15px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
 </head>
 <body>
+<header id="top"><div class="wrap">
+  <div class="bar">
+    <svg id="logo" class="i logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2.5-9-2v14c3-.5 6 0 9 2 3-2 6-2.5 9-2V4c-3-.5-6 0-9 2zM12 6v14"/></svg>
+    <button id="home" class="pill" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>الرئيسية</button>
+    <button id="theme" class="pill round" aria-label="تبديل الوضع الليلي"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></button>
+  </div>
+  <h1 id="title">مدرسة تحفيظ القرآن الابتدائية بالبجادية</h1>
+  <p id="hint">اختر الصف لعرض ملفاته</p>
+  <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>
+  <input id="search" type="search" placeholder="ابحث باسم الملف" aria-label="ابحث باسم الملف" autocomplete="off"></label>
+</div></header>
 
-    <div id="logoutModal" class="modal"><div class="modal-content">
-        <div style="font-size: 3em; color: var(--accent-color); margin-bottom: 15px;"><i class="fa-solid fa-right-from-bracket"></i></div>
-        <h3>تسجيل الخروج</h3>
-        <p>هل أنت متأكد من رغبتك في مغادرة وضع الإدارة؟</p>
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button class="upload-btn" onclick="executeLogout()" style="display:block; flex:1;">خروج</button>
-            <button class="side-input" onclick="closeModal('logoutModal')" style="flex:1;">بقاء</button>
-        </div>
-    </div></div>
+<main class="wrap">
+  <div id="list"></div>
+  <div id="viewer" hidden></div>
+</main>
 
-    <div id="tokenModal" class="modal"><div class="modal-content">
-        <div style="font-size: 3em; color: var(--accent-color); margin-bottom: 15px;"><i class="fa-solid fa-user-shield"></i></div>
-        <h3>الدخول لوضع الإدارة</h3>
-        <input type="password" id="tokenInput" class="side-input" placeholder="أدخل رمز الوصول هنا" style="text-align:center;">
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button class="upload-btn" onclick="saveToken()" style="display:block;">تأكيد</button>
-            <button class="side-input" onclick="closeModal('tokenModal')">إلغاء</button>
-        </div>
-    </div></div>
+<footer><button id="admin">دخول الإدارة</button>برمجة وتطوير NMO © 2026</footer>
+<dialog id="dlg"><form id="form" method="dialog"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="pick" type="file" multiple hidden>
 
-    <div id="linkModal" class="modal"><div class="modal-content">
-        <div style="font-size: 3em; color: var(--accent-color); margin-bottom: 15px;"><i class="fa-solid fa-link"></i></div>
-        <h3>إضافة رابط تعليمي جديد</h3>
-        <input type="text" id="linkNameInput" class="side-input" placeholder="اسم الرابط (مثال: بوابة عين التعليمية)" style="margin-bottom: 15px;">
-        <input type="url" id="linkUrlInput" class="side-input" placeholder="الصق الرابط هنا (https://...)" style="text-align:left; direction:ltr;">
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button class="upload-btn" onclick="executeAddLink()" style="display:block; flex:1;">حفظ الرابط</button>
-            <button class="side-input" onclick="closeModal('linkModal')" style="flex:1;">إلغاء</button>
-        </div>
-    </div></div>
+<script>
+{
+// ===== الإعدادات =====
+const CONFIG = { username: 'nmoschool', repo: 'Students', branch: 'main', path: 'files' };
+const GRADES = ['أول ابتدائي', 'ثاني ابتدائي', 'ثالث ابتدائي', 'رابع ابتدائي', 'خامس ابتدائي', 'سادس ابتدائي'];
+const LINKS = 'روابط تعليمية', GENERAL = 'ملفات عامة', ALL = 'كل الملفات', FAV = 'المفضلة';
+const SECTIONS = {
+  'الجداول الدراسية': 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M8 17h6',
+  'جداول الاختبارات': 'M6 3h9l4 4v14H6zM14 3v5h5M9 13l2 2 4-4M9 18h6',
+  [LINKS]: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+  [GENERAL]: 'M3 6h6l2 3h10v11H3z',
+  [FAV]: 'M12 3l2.800 5.800 6.200.9-4.500 4.400 1.100 6.300L12 17.400l-5.600 3 1.100-6.300L3 9.700l6.200-.9z',
+  [ALL]: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'
+};
+const REAL = [...GRADES, ...Object.keys(SECTIONS).filter(f => f !== FAV && f !== ALL)];
+const TYPES = [
+  ['pdf', 'PDF', '#b3261e', 'مستندات'], ['doc docx rtf', 'Word', '#1f56a8', 'مستندات'], ['xls xlsx csv', 'Excel', '#1b6e3c', 'مستندات'],
+  ['ppt pptx', 'عرض', '#a83f00', 'مستندات'], ['txt', 'نص', '#3d5a54', 'مستندات'],
+  ['jpg jpeg png gif svg webp bmp', 'صورة', '#8a4b08', 'صور'], ['mp4 webm ogg mov avi', 'فيديو', '#6a3aa0', 'وسائط'],
+  ['mp3 wav m4a aac', 'صوت', '#0b6674', 'وسائط'], ['url', 'رابط', '#3d5a54', 'روابط']
+];
+const API = `https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}`;
+const CACHE_KEY = `files_cache_${CONFIG.repo}`, FRESH = 5 * 60 * 1000, MAX_MB = 50;
 
-    <div id="deleteModal" class="modal"><div class="modal-content">
-        <i class="fa-solid fa-circle-exclamation fa-4x" style="color:#ef4444; margin-bottom:15px;"></i>
-        <h3>تأكيد الحذف؟</h3>
-        <p id="deleteMsg" style="font-weight:bold;"></p>
-        <div style="display:flex; gap:10px;"><button class="upload-btn" style="display:block; background:#ef4444;" onclick="executeDelete()">حذف نهائي</button><button class="side-input" onclick="closeModal('deleteModal')">تراجع</button></div>
-    </div></div>
+// ===== أدوات =====
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const store = {
+  get(k, box = localStorage) { try { return box.getItem(k); } catch { return null; } },
+  set(k, v, box = localStorage) { try { box.setItem(k, v); } catch {} },
+  del(k) { for (const b of ['localStorage', 'sessionStorage']) try { window[b].removeItem(k); } catch {} },
+  json(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }
+};
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const count = n => n === 0 ? 'لا ملفات' : n === 1 ? 'ملف واحد' : n === 2 ? 'ملفان' : ar(n) + (n % 100 >= 3 && n % 100 <= 10 ? ' ملفات' : n % 100 >= 11 ? ' ملفًا' : ' ملف');
+const size = b => !b ? '' : b < 1048576 ? ar(Math.max(1, Math.round(b / 1024))) + ' ك.ب' : ar((b / 1048576).toFixed(1)).replace('.', '٫') + ' م.ب';
+const INVISIBLE = /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+const norm = s => s.replace(INVISIBLE, '').replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+const extOf = n => n.includes('.') ? n.split('.').pop().toLowerCase() : '';
+const tagOf = n => (n.replace(INVISIBLE, '').match(/^\[(.*?)\]/) || [])[1];
+const folderOf = n => REAL.includes(tagOf(n)) ? tagOf(n) : GENERAL;
+const bare = n => n.replace(INVISIBLE, '').replace(/^\[.*?\]\s*/, '');
+const label = n => { const b = bare(n), e = extOf(b); return e ? b.slice(0, -(e.length + 1)) || b : b; };
+const typeOf = n => TYPES.find(t => t[0].split(' ').includes(extOf(n))) || ['', extOf(n).slice(0, 4).toUpperCase() || 'ملف', '#4a5a6a', 'أخرى'];
+const rawUrl = f => `https://raw.githubusercontent.com/${CONFIG.username}/${CONFIG.repo}/${CONFIG.branch}/${CONFIG.path}/${encodeURIComponent(f.name)}?v=${encodeURIComponent((f.sha || '').slice(0, 10))}`;
+const icon = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+let toastTimer;
+function toast(m, stay) { clearTimeout(toastTimer); $('toast').textContent = m; $('toast').hidden = false; if (!stay) toastTimer = setTimeout(() => $('toast').hidden = true, 4000); }
 
-    <div id="renameModal" class="modal"><div class="modal-content">
-        <div style="font-size: 3em; color: var(--accent-color); margin-bottom: 15px;"><i class="fa-solid fa-pen-to-square"></i></div>
-        <h3>إعادة تسمية</h3>
-        <input type="text" id="newNameInput" class="side-input">
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button class="upload-btn" onclick="executeRename()" style="display:block;">حفظ</button>
-            <button class="side-input" onclick="closeModal('renameModal')">إلغاء</button>
-        </div>
-    </div></div>
+// ===== الحالة =====
+let files = [], loaded = false, notice = '', failed = false, folder = '', type = 'الكل', openName = '', job = 0;
+let favs = store.json('file_stars', []); if (!Array.isArray(favs)) favs = [];
+const linkMap = new Map();
+let token = store.get('github_token', sessionStorage) || store.get('github_token') || '', admin = false;
 
-    <div id="moveModal" class="modal"><div class="modal-content">
-        <h3>نقل إلى مجلد</h3>
-        <select id="moveFolderSelect" class="side-input">
-            <option value="أول ابتدائي">أول ابتدائي</option>
-            <option value="ثاني ابتدائي">ثاني ابتدائي</option>
-            <option value="ثالث ابتدائي">ثالث ابتدائي</option>
-            <option value="رابع ابتدائي">رابع ابتدائي</option>
-            <option value="خامس ابتدائي">خامس ابتدائي</option>
-            <option value="سادس ابتدائي">سادس ابتدائي</option>
-            <option value="الجداول الدراسية">الجداول الدراسية</option>
-            <option value="جداول الاختبارات">جداول الاختبارات</option>
-            <option value="روابط تعليمية">روابط تعليمية</option>
-            <option value="ملفات عامة">ملفات عامة</option>
-        </select>
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button class="upload-btn" onclick="executeMove()" style="display:block;">نقل</button>
-            <button class="side-input" onclick="closeModal('moveModal')">إلغاء</button>
-        </div>
-    </div></div>
+// ===== الاتصال بـ GitHub =====
+const REASONS = { 401: 'رمز الوصول غير صحيح أو منتهي', 403: 'الرمز لا يملك صلاحية الكتابة، أو تجاوزت عدد الطلبات', 404: 'لم يُعثر على الملف أو أن الرمز لا يصل للمستودع', 409: 'تغيّر المستودع أثناء العملية، حدّث الصفحة وأعد المحاولة', 422: 'رفض GitHub العملية، حدّث الصفحة وأعد المحاولة' };
+async function gh(path, method = 'GET', body) {
+  let r;
+  try {
+    r = await fetch(API + path, { method, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  } catch { throw new Error('تعذّر الاتصال، تأكد من الإنترنت'); }
+  if (!r.ok) throw Object.assign(new Error(REASONS[r.status] || 'خطأ من GitHub رقم ' + r.status), { status: r.status });
+  return r.status === 204 ? null : r.json();
+}
+const filePath = n => `/contents/${CONFIG.path}/${encodeURIComponent(n)}`;
+const slim = l => l.filter(f => f.type === 'file' && !f.name.startsWith('.')).map(f => ({ name: f.name, sha: f.sha || f.hash || '', size: f.size || 0 }));
+const save = () => store.set(CACHE_KEY, JSON.stringify({ at: Date.now(), files }));
 
-    <div class="container">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="header-pattern"><div class="square sq1"></div><div class="square sq2"></div></div>
-                <div class="controls-group">
-                    <i id="admin-icon" class="fa-solid fa-user-shield control-icon-btn" onclick="handleAdminIconClick()"></i>
-                    <div class="separator"></div>
-                    <i id="theme-icon" class="fa-solid fa-moon control-icon-btn" onclick="toggleTheme()"></i>
-                </div>
-                <h2 style="text-align:center; margin-top:20px; font-size:1.7em; color:#fff; position: relative; z-index: 2;">
-                    مستعرض ملفات مدرسة تحفيظ القرآن بالبجادية 
-                </h2>
-            </div>
+async function mirror() { // مصدر احتياطي عند تجاوز حد طلبات GitHub
+  const r = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${CONFIG.username}/${CONFIG.repo}@${CONFIG.branch}`);
+  if (!r.ok) throw new Error();
+  const dir = (await r.json()).files.find(f => f.type === 'directory' && f.name === CONFIG.path);
+  return slim(dir.files);
+}
+async function load() {
+  const c = store.json(CACHE_KEY, null), ok = c && Array.isArray(c.files);
+  notice = ''; failed = false;
+  if (ok) { files = c.files; loaded = true; }
+  if (ok && !admin && Date.now() - c.at < FRESH) return render();
+  render();
+  try {
+    files = slim(await gh(`/contents/${CONFIG.path}?ref=${CONFIG.branch}`)); save();
+  } catch {
+    if (!ok) try { files = await mirror(); notice = 'قد لا تظهر الملفات المضافة حديثًا، حدّث الصفحة بعد قليل.'; } catch { failed = true; }
+    else notice = 'تعذّر تحديث القائمة الآن، وهذه آخر نسخة محفوظة على جهازك.';
+  }
+  loaded = true; render();
+}
 
-            <div class="admin-controls">
-                <div style="display: flex; gap: 8px;">
-                    <button class="upload-btn" id="btn-upload" onclick="document.getElementById('upload-input').click()" style="flex:1;">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> رفع ملف
-                    </button>
-                    <button class="upload-btn" id="btn-add-link" onclick="openModal('linkModal')" style="flex:1; background: #2d3436;">
-                        <i class="fa-solid fa-link"></i> إضافة رابط
-                    </button>
-                </div>
-                <input type="file" id="upload-input" style="display:none;">
-                <input type="text" id="search-input" class="side-input" placeholder="🔍 ابحث في الملفات..." oninput="handleSearchOrFilter()">
-                
-                <div class="folder-grid">
-                    <div class="folder-item" onclick="filterByFolder('أول ابتدائي')"><i class="fa-solid fa-folder"></i> أول</div>
-                    <div class="folder-item" onclick="filterByFolder('ثاني ابتدائي')"><i class="fa-solid fa-folder"></i> ثاني</div>
-                    <div class="folder-item" onclick="filterByFolder('ثالث ابتدائي')"><i class="fa-solid fa-folder"></i> ثالث</div>
-                    <div class="folder-item" onclick="filterByFolder('رابع ابتدائي')"><i class="fa-solid fa-folder"></i> رابع</div>
-                    <div class="folder-item" onclick="filterByFolder('خامس ابتدائي')"><i class="fa-solid fa-folder"></i> خامس</div>
-                    <div class="folder-item" onclick="filterByFolder('سادس ابتدائي')"><i class="fa-solid fa-folder"></i> سادس</div>
-                    <div class="folder-item folder-full" onclick="filterByFolder('الجداول الدراسية')"><i class="fa-solid fa-calendar-days"></i> الجداول الدراسية</div>
-                    <div class="folder-item folder-full" onclick="filterByFolder('روابط تعليمية')"><i class="fa-solid fa-earth-americas"></i> روابط تعليمية</div>
-                    <div class="folder-item folder-full" onclick="filterByFolder('جداول الاختبارات')"><i class="fa-solid fa-file-signature"></i> جداول الاختبارات</div>
-                    <div class="folder-item folder-full" onclick="filterByFolder('ملفات عامة')"><i class="fa-solid fa-folder"></i> ملفات عامة</div>
-                </div>
+// ===== التنقل: زر الرجوع في الجوال يعمل =====
+const link = (f, v) => f || v ? '#' + new URLSearchParams({ ...(f ? { f } : {}), ...(v ? { v } : {}) }) : '#';
+function go(f, v) { const h = link(f, v); if ((location.hash || '#') === h) route(); else location.hash = h; }
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1)), f = p.get('f') || '', v = p.get('v') || '';
+  const nf = REAL.includes(f) || f === ALL || f === FAV ? f : '';
+  if (nf !== folder) { type = 'الكل'; $('search').value = ''; }
+  const leaving = openName && !v; folder = nf; openName = v;
+  render(); if (!leaving) scrollTo(0, 0);
+}
 
-                <select id="file-filter" class="side-input" onchange="handleSearchOrFilter()">
-                    <option value="all">كل الأنواع</option>
-                    <option value="fav">⭐ المفضلة</option>
-                </select>
-                <div id="upload-status" style="text-align:center; font-size:0.8em; font-weight:bold;"></div>
-            </div>
+// ===== الرسم =====
+const inFolder = f => f === ALL ? files : f === FAV ? files.filter(x => favs.includes(x.name)) : files.filter(x => folderOf(x.name) === f);
+function render() {
+  const q = norm($('search').value.trim()), file = openName && files.find(f => f.name === openName);
+  $('top').hidden = !!openName; $('viewer').hidden = !openName; $('list').hidden = !!openName;
+  $('logo').style.display = folder ? 'none' : ''; $('home').hidden = !folder; $('hint').hidden = !!folder;
+  $('title').textContent = folder || 'مدرسة تحفيظ القرآن الابتدائية بالبجادية';
+  $('admin').textContent = admin ? 'خروج من الإدارة' : 'دخول الإدارة';
+  if (openName) {
+    if (file) return showFile(file);
+    job++; shown = '';
+    $('viewer').innerHTML = !loaded ? waiting : `<div class="empty"><b>الملف غير موجود</b>ربما حُذف أو تغيّر اسمه<br><button class="btn" data-home>العودة للرئيسية</button></div>`;
+    return;
+  }
+  if (shown) { job++; shown = ''; $('viewer').innerHTML = ''; }
+  $('list').innerHTML = !loaded ? waiting
+    : failed ? `<div class="empty"><b>تعذّر تحميل الملفات</b>تأكد من الإنترنت ثم أعد المحاولة<br><button class="btn" data-retry>إعادة المحاولة</button></div>`
+    : (notice ? `<p class="notice">${esc(notice)}</p>` : '') + (folder || q ? listHtml(q) : homeHtml());
+}
+const waiting = '<div class="empty"><div class="spin"></div>جاري تحميل الملفات</div>';
+function homeHtml() {
+  return (admin ? '<p class="notice">أنت في وضع الإدارة. افتح الصف أو القسم لرفع الملفات إليه.</p>' : '') +
+    `<section><h2>الصفوف الدراسية</h2><div class="grades">${GRADES.map((g, i) => `<button class="grade" data-folder="${g}"><span class="num">${ar(i + 1)}</span><b>${g}</b><small>${count(inFolder(g).length)}</small></button>`).join('')}</div></section>
+    <section><h2>الأقسام</h2><div class="sects">${Object.entries(SECTIONS).map(([s, d]) => `<button class="sect" data-folder="${s}">${icon(d)}<b>${s}</b><small>${count(inFolder(s).length)}</small></button>`).join('')}</div></section>`;
+}
+function listHtml(q) {
+  let l = folder ? inFolder(folder) : files;
+  if (q) l = l.filter(f => norm(label(f.name)).includes(q));
+  const kinds = ['الكل', ...new Set(l.map(f => typeOf(f.name)[3]))], t = kinds.includes(type) ? type : 'الكل';
+  const multi = !folder || folder === ALL || folder === FAV;
+  const view = l.filter(f => t === 'الكل' || typeOf(f.name)[3] === t).sort((a, b) => label(a.name).localeCompare(label(b.name), 'ar', { numeric: true }));
+  const tools = admin && REAL.includes(folder) ? `<div class="tools"><button class="btn" data-upload>${icon('M12 16V5M7 10l5-5 5 5M5 20h14')}رفع ملف إلى ${folder}</button>${folder === LINKS ? `<button class="btn plain" data-addlink>${icon(SECTIONS[LINKS])}إضافة رابط</button>` : ''}</div>` : '';
+  const chips = kinds.length > 2 ? `<div class="chips">${kinds.map(k => `<button class="chip" data-type="${k}" aria-pressed="${k === t}">${k}</button>`).join('')}</div>` : '';
+  if (!view.length) return tools + `<div class="empty"><b>لا توجد ملفات هنا</b>${q ? 'جرّب كلمة أخرى' : folder === FAV ? 'اضغط النجمة بجانب أي ملف لإضافته' : 'ستظهر الملفات هنا عند إضافتها'}</div>`;
+  return tools + chips + view.map(f => {
+    const n = esc(f.name), [, badge, color] = typeOf(f.name), isUrl = extOf(f.name) === 'url', href = isUrl && linkMap.get(f.name + f.sha), on = favs.includes(f.name);
+    if (isUrl && !href) readLink(f);
+    const sub = isUrl ? (multi ? folderOf(f.name) : 'يفتح في صفحة جديدة') : [multi && folderOf(f.name), size(f.size)].filter(Boolean).join('، ');
+    const inner = `<span class="badge" style="background:${color}">${esc(badge)}</span><span class="t"><b>${esc(label(f.name))}</b><small>${sub}</small></span>`;
+    return `<div class="file"><div class="r">${href ? `<a class="open" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="open" data-open="${n}">${inner}</button>`}
+      <button class="star" data-star="${n}" aria-label="المفضلة" aria-pressed="${on}">${icon(SECTIONS[FAV])}</button></div>
+      ${admin ? `<div class="acts"><button data-rename="${n}">إعادة تسمية</button><button data-move="${n}">نقل</button><button class="red" data-delete="${n}">حذف</button></div>` : ''}</div>`;
+  }).join('');
+}
 
-            <div class="file-list-container"><div id="file-list"></div></div>
-            <div style="padding:15px; text-align:center; font-size:0.8em; background:var(--primary-color); color:white;">برمجة وتطوير NMO © 2026</div>
-        </aside>
+// ===== الروابط =====
+const safeUrl = s => { try { const u = new URL(s); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
+const reading = new Map();
+function readLink(f) { // تُقرأ مسبقًا حتى لا يمنع المتصفح فتحها
+  const k = f.name + f.sha;
+  if (!reading.has(k)) reading.set(k, fetch(rawUrl(f)).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    const u = safeUrl(((t.match(/^URL=(.+)$/im) || [])[1] || t).replace(INVISIBLE, '').trim());
+    if (u) { linkMap.set(k, u); if (!openName) render(); } return u;
+  }).catch(() => { reading.delete(k); return ''; }));
+  return reading.get(k);
+}
 
-        <main class="main-content">
-            <div class="viewer-header">
-                <h2 id="current-file-name" style="margin:0; font-size:1.1em;">يرجى اختيار ملف</h2>
-                <a href="#" id="download-btn" target="_blank" style="display:none; background:var(--accent-color); color:white; padding:8px 15px; border-radius:10px; text-decoration:none; font-size:0.9em;"><i class="fa-solid fa-download"></i> تحميل</a>
-            </div>
-            <div id="viewer">
-                <div id="viewer-empty" style="text-align:center; opacity:0.2;">
-                    <i class="fa-solid fa-file-circle-question fa-5x"></i>
-                    <p>لا يوجد ملف مفتوح حالياً</p>
-                </div>
-            </div>
-        </main>
-    </div>
+// ===== عرض الملف =====
+let shown = '';
+function showFile(f) {
+  if (shown === f.name + f.sha) return;
+  shown = f.name + f.sha; const me = ++job, ext = extOf(f.name), kind = typeOf(f.name), url = rawUrl(f), isUrl = ext === 'url';
+  $('viewer').innerHTML = `<div class="vbar"><button class="btn plain" data-back>${icon('M9 5l7 7-7 7')}رجوع</button>${isUrl ? '' : `<button class="btn" data-download="${esc(f.name)}">${icon('M12 5v11M7 11l5 5 5-5M5 20h14')}تحميل</button>`}</div><h1></h1><div class="stage"></div>`;
+  $('viewer').querySelector('h1').textContent = label(f.name);
+  const st = $('viewer').querySelector('.stage'), U = esc(url);
+  if (isUrl) {
+    st.innerHTML = waiting;
+    readLink(f).then(u => { if (me === job) st.innerHTML = u ? `<div class="empty"><b>رابط تعليمي</b><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">فتح الرابط</a></div>` : '<div class="empty"><b>الرابط غير صالح</b>أبلغ إدارة المدرسة لتصحيحه</div>'; });
+  } else if (ext === 'pdf') showPdf(url, st, me);
+  else if (kind[1] === 'صورة') st.innerHTML = `<img src="${U}" alt="${esc(label(f.name))}">`;
+  else if (kind[1] === 'فيديو') st.innerHTML = `<video controls playsinline src="${U}"></video>`;
+  else if (kind[1] === 'صوت') st.innerHTML = `<audio controls src="${U}"></audio>`;
+  else if (kind[3] === 'مستندات') google(url, st);
+  else st.innerHTML = '<div class="empty"><b>لا يمكن عرض هذا النوع هنا</b>اضغط زر التحميل لفتحه على جهازك</div>';
+}
+const google = (url, st) => { st.innerHTML = `<iframe title="عرض الملف" src="https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}"></iframe><p class="empty" style="padding:12px">إذا لم يظهر الملف فاضغط زر التحميل</p>`; };
+const PDF = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+let pdfLib;
+const loadPdfLib = () => pdfLib ||= new Promise((ok, no) => {
+  const s = Object.assign(document.createElement('script'), { src: PDF + 'build/pdf.min.js', integrity: 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e', crossOrigin: 'anonymous' });
+  s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDF + 'build/pdf.worker.min.js'; ok(pdfjsLib); };
+  s.onerror = () => { pdfLib = null; no(); }; document.head.append(s);
+});
+async function showPdf(url, st, me) {
+  st.innerHTML = waiting;
+  let doc;
+  try {
+    const lib = await loadPdfLib();
+    doc = await lib.getDocument({ url, isEvalSupported: false, cMapUrl: PDF + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDF + 'standard_fonts/' }).promise;
+    if (me !== job) return doc.destroy();
+    const vp = (await doc.getPage(1)).getViewport({ scale: 1 });
+    if (me !== job) return doc.destroy();
+    st.innerHTML = '';
+    const eye = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? draw(e.target) : wipe(e.target)), { rootMargin: '900px 0px' });
+    const wipe = d => { d.on = false; d.task?.cancel(); d.replaceChildren(); };
+    const draw = async d => {
+      if (me !== job) { eye.disconnect(); doc.destroy(); return; }
+      if (d.on) return; d.on = true;
+      try {
+        const p = await doc.getPage(d.n), b = p.getViewport({ scale: 1 }); d.style.aspectRatio = b.width + '/' + b.height;
+        if (!d.on) return;
+        const v = p.getViewport({ scale: d.clientWidth * Math.min(Math.max(devicePixelRatio, 1.5), 2.5) / b.width }), c = document.createElement('canvas');
+        c.width = v.width; c.height = v.height; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'صفحة ' + ar(d.n));
+        d.task = p.render({ canvasContext: c.getContext('2d'), viewport: v }); await d.task.promise; if (d.on) d.replaceChildren(c);
+      } catch { d.on = false; }
+    };
+    for (let n = 1; n <= doc.numPages; n++) { const d = document.createElement('div'); d.className = 'pg'; d.n = n; d.style.aspectRatio = vp.width + '/' + vp.height; st.append(d); eye.observe(d); }
+  } catch { if (me === job) google(url, st); }
+}
+async function download(f, b) {
+  b.disabled = true; toast('جاري التحميل', true);
+  try {
+    const r = await fetch(rawUrl(f)); if (!r.ok) throw 0;
+    const u = URL.createObjectURL(await r.blob()), a = Object.assign(document.createElement('a'), { href: u, download: bare(f.name) });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); toast('تم تحميل الملف');
+  } catch { toast('تعذّر التحميل، تأكد من الإنترنت وأعد المحاولة'); }
+  b.disabled = false;
+}
 
-    <script>
-        const CONFIG = { username: 'nmoschool', repo: 'Students', branch: 'main', path: 'files' };
-        let allFiles = [], favorites = JSON.parse(localStorage.getItem('file_stars')) || [];
-        let currentFolder = 'all', deleteTarget = null, renameTarget = null, moveTarget = null;
+// ===== النوافذ =====
+let act = null;
+function ask(title, html, okText, fn, red) {
+  $('form').innerHTML = `<h2>${esc(title)}</h2>${html}<p class="err" role="alert" hidden></p><div class="row"><button class="btn ${red ? 'red' : ''}" type="submit">${esc(okText)}</button><button class="btn plain" type="button" data-close>إلغاء</button></div>`;
+  act = fn; $('dlg').showModal();
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('form').querySelector('[type=submit]'), er = $('form').querySelector('.err');
+  if (b.disabled) return;
+  b.disabled = true; er.hidden = true;
+  try { await act(new FormData($('form'))); $('dlg').close(); } catch (x) { er.textContent = x.message || 'حدث خطأ'; er.hidden = false; }
+  b.disabled = false;
+});
 
-        const isAdmin = () => !!localStorage.getItem('github_token');
-        const getStoredToken = () => localStorage.getItem('github_token');
+// ===== الإدارة =====
+async function check() { const r = await gh(''); if (!r.permissions?.push) throw new Error('هذا الرمز لا يملك صلاحية التعديل على المستودع'); }
+function login() {
+  ask('دخول الإدارة', '<label>رمز الوصول<input name="t" type="password" autocomplete="current-password" required></label><label class="ck"><input name="keep" type="checkbox">تذكّرني على هذا الجهاز</label><p>لا تفعّل التذكّر على جهاز يستخدمه غيرك.</p>', 'دخول', async d => {
+    const old = token; token = d.get('t').trim();
+    try { if (!token) throw new Error('أدخل رمز الوصول'); await check(); } catch (x) { token = old; throw x; }
+    store.del('github_token'); store.set('github_token', token, d.get('keep') ? localStorage : sessionStorage);
+    admin = true; toast('تم تفعيل وضع الإدارة'); load();
+  });
+}
+const b64 = buf => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1] || ''); r.onerror = () => no(new Error('تعذّرت قراءة الملف')); r.readAsDataURL(new Blob([buf])); });
+async function put(name, data, sha) {
+  const r = await gh(filePath(name), 'PUT', { message: (sha ? 'Update: ' : 'Upload: ') + name, content: await b64(data), branch: CONFIG.branch, ...(sha ? { sha } : {}) });
+  files = files.filter(f => f.name !== name).concat({ name, sha: r.content.sha, size: r.content.size }); save(); render();
+}
+async function renameFile(f, name) { // عملية واحدة: لا يبقى الملف مكررًا إذا انقطع الاتصال
+  const ref = await gh(`/git/ref/heads/${CONFIG.branch}`), base = await gh('/git/commits/' + ref.object.sha), item = { mode: '100644', type: 'blob' };
+  const tree = await gh('/git/trees', 'POST', { base_tree: base.tree.sha, tree: [{ ...item, path: `${CONFIG.path}/${name}`, sha: f.sha }, { ...item, path: `${CONFIG.path}/${f.name}`, sha: null }] });
+  const commit = await gh('/git/commits', 'POST', { message: 'Rename: ' + name, tree: tree.sha, parents: [ref.object.sha] });
+  await gh(`/git/refs/heads/${CONFIG.branch}`, 'PATCH', { sha: commit.sha });
+  files = files.map(x => x.name === f.name ? { ...x, name } : x); favs = favs.map(n => n === f.name ? name : n);
+  store.set('file_stars', JSON.stringify(favs)); save(); render();
+}
+const free = name => { if (swap(name)) throw new Error('يوجد ملف بهذا الاسم في المجلد نفسه'); };
+const cleanName = s => { const n = s.replace(INVISIBLE, '').replace(/[\\/:*?"<>|\[\]#%]/g, ' ').replace(/\s+/g, ' ').trim(); if (!n) throw new Error('اكتب اسمًا صحيحًا'); return n; };
+const swap = n => files.find(x => x.name.replace(INVISIBLE, '') === n.replace(INVISIBLE, ''));
+function upload(list, to) { // نافذة التسمية قبل الرفع
+  const full = (n, ext) => `[${to}] ${n}${ext}`, taken = new Set(files.map(f => f.name.replace(INVISIBLE, '')));
+  const items = [...list].map(file => {
+    const b = bare(file.name), ext = extOf(b) ? '.' + b.split('.').pop() : '';
+    let name; try { name = cleanName(label(file.name)); } catch { name = 'ملف'; }
+    const old = !!swap(full(name, ext)), clash = taken.has(full(name, ext));
+    let next = name; for (let i = 2; taken.has(full(next, ext)); i++) next = `${name} (${ar(i)})`;
+    taken.add(full(next, ext)); return { file, ext, name, next, old, clash };
+  });
+  ask(items.length > 1 ? 'أسماء الملفات قبل الرفع' : 'اسم الملف قبل الرفع', `<p>سيُرفع إلى: ${to}</p>` + items.map((it, i) => `<div class="up">
+    <label>${items.length > 1 ? 'اسم الملف ' + ar(i + 1) : 'اسم الملف'}<input data-n="${i}" value="${esc(it.next)}" required></label>
+    <small>الملف المختار: <bdi>${esc(it.file.name)}</bdi></small>
+    ${it.clash ? '<small class="warn">الاسم الأصلي مستخدم، فاقترحنا اسمًا مختلفًا. يمكنك تغييره.</small>' : ''}
+    ${it.old ? `<label class="ck"><input type="checkbox" data-r="${i}">استبدال الملف الموجود بهذا الملف</label>` : ''}</div>`).join(''), 'رفع', async () => {
+    const used = new Set(), jobs = items.map((it, i) => {
+      const box = $('form').querySelector(`[data-r="${i}"]`), n = cleanName($('form').querySelector(`[data-n="${i}"]`).value), name = full(n, it.ext);
+      if (used.has(name)) throw new Error(`اخترت الاسم نفسه لملفين: ${n}`);
+      if (swap(name) && !box?.checked) throw new Error(`يوجد ملف باسم «${n}» في ${to}، اكتب اسمًا مختلفًا`);
+      used.add(name); return { file: it.file, name };
+    });
+    setTimeout(() => send(jobs, to));
+  });
+  $('form').querySelectorAll('[data-r]').forEach(c => c.onchange = () => {
+    const it = items[c.dataset.r], inp = $('form').querySelector(`[data-n="${c.dataset.r}"]`);
+    if (c.checked) it.typed = inp.value; inp.value = c.checked ? it.name : it.typed; inp.readOnly = c.checked;
+  });
+}
+async function send(jobs, to) {
+  let ok = 0; const bad = [];
+  for (const [i, { file, name }] of jobs.entries()) {
+    toast(`جاري رفع ${ar(i + 1)} من ${ar(jobs.length)}`, true);
+    try { if (file.size > MAX_MB * 1048576) throw new Error(`حجمه أكبر من ${ar(MAX_MB)} ميجابايت`); const cur = swap(name); await put(cur ? cur.name : name, file, cur?.sha); ok++; } catch (x) { bad.push(`${label(name)}: ${x.message}`); }
+  }
+  toast(bad.length ? `رُفع ${ar(ok)} وفشل ${ar(bad.length)}` : 'تم الرفع إلى ' + to);
+  if (bad.length) ask('ملفات لم تُرفع', bad.map(b => `<p>${esc(b)}</p>`).join(''), 'حسنًا', async () => {});
+}
+$('pick').addEventListener('change', e => { const l = [...e.target.files]; e.target.value = ''; if (l.length && REAL.includes(folder)) upload(l, folder); });
 
-        function openModal(id) { document.getElementById(id).style.display='block'; }
-        function closeModal(id) { document.getElementById(id).style.display='none'; }
-        
-        function handleAdminIconClick() {
-            if(isAdmin()) openModal('logoutModal');
-            else openModal('tokenModal');
-        }
+// ===== الأزرار =====
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, f = files.find(x => x.name === (d.open ?? d.rename ?? d.move ?? d.delete ?? d.download));
+  if (d.folder) go(d.folder);
+  else if ('home' in d || b.id === 'home') go('');
+  else if (d.open) go(folder, d.open);
+  else if ('back' in d) go(folder);
+  else if (d.type) { type = d.type; render(); }
+  else if (d.star) { favs = favs.includes(d.star) ? favs.filter(n => n !== d.star) : [...favs, d.star]; store.set('file_stars', JSON.stringify(favs)); render(); }
+  else if (d.download) download(f, b);
+  else if ('retry' in d) { loaded = false; load(); }
+  else if ('close' in d) $('dlg').close();
+  else if ('upload' in d) $('pick').click();
+  else if ('addlink' in d) ask('إضافة رابط', '<label>اسم الرابط<input name="n" required></label><label>الرابط<input name="u" dir="ltr" inputmode="url" placeholder="https://" required></label>', 'حفظ الرابط', async v => {
+    let u = v.get('u').trim(); if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+    u = safeUrl(u); if (!u) throw new Error('الرابط غير صحيح');
+    const name = `[${LINKS}] ${cleanName(v.get('n'))}.url`; free(name); await put(name, new TextEncoder().encode(u)); toast('تمت إضافة الرابط');
+  });
+  else if (d.rename) ask('إعادة تسمية', `<label>الاسم الجديد<input name="n" value="${esc(label(f.name))}" required></label>`, 'حفظ', async v => {
+    const tag = tagOf(f.name), ext = extOf(bare(f.name)), name = (tag ? `[${tag}] ` : '') + cleanName(v.get('n')) + (ext ? '.' + ext : '');
+    if (name === f.name) return; if (swap(name) !== f) free(name); await renameFile(f, name); toast('تم تغيير الاسم');
+  });
+  else if (d.move) ask('نقل إلى مجلد', `<p>${esc(label(f.name))}</p><label>المجلد<select name="to">${REAL.map(r => `<option ${r === folderOf(f.name) ? 'selected' : ''}>${r}</option>`).join('')}</select></label>`, 'نقل', async v => {
+    const name = `[${v.get('to')}] ${bare(f.name)}`; if (name === f.name) return; if (swap(name) !== f) free(name); await renameFile(f, name); toast('تم النقل إلى ' + v.get('to'));
+  });
+  else if (d.delete) ask('حذف الملف نهائيًا؟', `<p>${esc(label(f.name))}</p>`, 'حذف', async () => {
+    await gh(filePath(f.name), 'DELETE', { message: 'Delete: ' + f.name, sha: f.sha, branch: CONFIG.branch });
+    files = files.filter(x => x.name !== f.name); save(); render(); toast('تم حذف الملف');
+  }, true);
+  else if (b.id === 'theme') { const on = document.documentElement.classList.toggle('dark'); store.set('school_theme', on ? 'dark' : 'light'); }
+  else if (b.id === 'admin') { if (!admin) login(); else ask('الخروج من الإدارة؟', '', 'خروج', async () => { store.del('github_token'); token = ''; admin = false; render(); toast('خرجت من وضع الإدارة'); }); }
+});
+$('search').addEventListener('input', render);
+addEventListener('hashchange', route);
 
-        function toggleTheme() { 
-            document.body.classList.toggle('dark-mode'); 
-            const icon = document.getElementById('theme-icon');
-            icon.classList.toggle('fa-moon'); icon.classList.toggle('fa-sun');
-        }
-
-        function executeLogout() { localStorage.removeItem('github_token'); location.reload(); }
-        function saveToken() {
-            const t = document.getElementById('tokenInput').value.trim();
-            if(t) { localStorage.setItem('github_token', t); location.reload(); }
-        }
-
-        function resetViewer() {
-            document.getElementById("current-file-name").innerText = "يرجى اختيار ملف";
-            document.getElementById("download-btn").style.display = "none";
-            document.getElementById("viewer").innerHTML = `
-                <div id="viewer-empty" style="text-align:center; opacity:0.2;">
-                    <i class="fa-solid fa-file-circle-question fa-5x"></i>
-                    <p>لا يوجد ملف مفتوح حالياً</p>
-                </div>`;
-            const rows = document.querySelectorAll('.file-row');
-            rows.forEach(r => r.classList.remove('active'));
-        }
-
-        async function loadFromGithub() {
-            if(isAdmin()) {
-                document.getElementById('admin-icon').classList.replace('fa-user-shield', 'fa-unlock-keyhole');
-                document.getElementById('btn-upload').style.display = 'flex';
-                document.getElementById('btn-add-link').style.display = 'flex';
-            }
-            const list = document.getElementById("file-list");
-            list.innerHTML = '<center style="padding:20px;"><i class="fas fa-spinner fa-spin"></i> جاري التحميل...</center>';
-            try {
-                const res = await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/contents/${CONFIG.path}?ref=${CONFIG.branch}`);
-                const data = await res.json();
-                if (Array.isArray(data)) {
-                    allFiles = data.filter(i => i.type === 'file').reverse();
-                    handleSearchOrFilter();
-                }
-            } catch (e) { list.innerHTML = '<center>خطأ في الاتصال</center>'; }
-        }
-
-        function filterByFolder(folder) { 
-            currentFolder = folder; 
-            resetViewer();
-            handleSearchOrFilter(); 
-            document.querySelectorAll('.folder-item').forEach(item => {
-                if(item.innerText.includes(folder)) item.classList.add('active');
-                else item.classList.remove('active');
-            });
-        }
-
-        function handleSearchOrFilter() {
-            const searchVal = document.getElementById('search-input').value.toLowerCase();
-            const filterVal = document.getElementById('file-filter').value;
-            let filtered = allFiles;
-            if (currentFolder !== 'all') filtered = filtered.filter(f => f.name.includes(`[${currentFolder}]`));
-            if (searchVal) filtered = filtered.filter(f => f.name.toLowerCase().includes(searchVal));
-            if (filterVal === 'fav') filtered = filtered.filter(f => favorites.includes(f.name));
-            renderList(filtered);
-        }
-
-        function cleanFileName(name) { return name.replace(/\[.*?\]\s*/g, '').replace('.url', ''); }
-
-        function renderList(files) {
-            const list = document.getElementById("file-list");
-            list.innerHTML = '';
-            files.forEach(file => {
-                const isStarred = favorites.includes(file.name);
-                const isLink = file.name.endsWith('.url');
-                const div = document.createElement("div");
-                div.className = "file-row";
-                div.innerHTML = `
-                    <div class="file-info"><span class="name">${isLink ? '🔗 ' : ''}${cleanFileName(file.name)}</span></div>
-                    <div class="row-actions">
-                        <i class="fa-solid fa-star" style="color:${isStarred ? 'var(--accent-color)' : '#cbd5e1'}" onclick="toggleStar(event, '${file.name}')"></i>
-                        ${isAdmin() ? `
-                            <i class="fa-solid fa-folder-plus" style="color:var(--accent-color)" onclick="openMoveModal(event, ${JSON.stringify(file).replace(/"/g, '&quot;')})"></i>
-                            <i class="fa-solid fa-pen-to-square" style="color:var(--accent-color)" onclick="openRenameModal(event, ${JSON.stringify(file).replace(/"/g, '&quot;')})"></i>
-                            <i class="fa-solid fa-trash" style="color:#ef4444;" onclick="openDeleteModal(event, '${file.name}', '${file.sha}')"></i>
-                        ` : ''}
-                    </div>`;
-                div.onclick = (e) => {
-                    document.querySelectorAll('.file-row').forEach(r => r.classList.remove('active'));
-                    div.classList.add('active');
-                    openFile(file.name, file.download_url);
-                };
-                list.appendChild(div);
-            });
-        }
-
-        async function openFile(name, url) {
-            if (name.endsWith('.url')) {
-                try {
-                    const response = await fetch(url);
-                    const actualUrl = await response.text();
-                    window.open(actualUrl.trim(), '_blank');
-                    return;
-                } catch (e) { console.error("Error opening link"); }
-            }
-
-            document.getElementById("current-file-name").innerText = cleanFileName(name);
-            document.getElementById("download-btn").style.display = "inline-flex";
-            document.getElementById("download-btn").href = url;
-            const viewer = document.getElementById("viewer");
-            const ext = name.split('.').pop().toLowerCase();
-            
-            const docExts = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'rtf', 'csv'];
-            const imgExts = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'bmp'];
-            const vidExts = ['mp4', 'webm', 'ogg', 'mov', 'avi'];
-            const audExts = ['mp3', 'wav', 'm4a', 'aac'];
-
-            if (docExts.includes(ext)) {
-                viewer.innerHTML = `<iframe src="https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true"></iframe>`;
-            } else if (imgExts.includes(ext)) {
-                viewer.innerHTML = `<img src="${url}" style="object-fit:contain; max-width:100%; max-height:100%;">`;
-            } else if (vidExts.includes(ext)) {
-                viewer.innerHTML = `
-                    <div class="unsupported-container">
-                        <i class="fa-solid fa-file-video fa-5x" style="color:#2563eb; margin-bottom:20px;"></i>
-                        <h3>ملف فيديو (.${ext})</h3>
-                        <video controls autoplay style="width:100%; border-radius:10px; margin-top:10px;"><source src="${url}">عذراً، متصفحك لا يدعم التشغيل.</video>
-                    </div>`;
-            } else if (audExts.includes(ext)) {
-                viewer.innerHTML = `
-                    <div class="audio-player-container">
-                        <i class="fa-solid fa-file-audio fa-5x" style="color:var(--accent-color); margin-bottom:20px;"></i>
-                        <h3>ملف صوتي (.${ext})</h3>
-                        <audio controls autoplay style="width:100%; margin-top:10px;"><source src="${url}">عذراً، متصفحك لا يدعم التشغيل.</audio>
-                        <p style="margin-top:15px; font-size:0.9em;">جاري تشغيل: ${cleanFileName(name)}</p>
-                    </div>`;
-            } else {
-                viewer.innerHTML = `
-                    <div class="unsupported-container">
-                        <i class="fa-solid fa-file-zipper fa-5x" style="opacity:0.2; margin-bottom:20px;"></i>
-                        <h3>ملف من نوع (.${ext})</h3>
-                        <p>هذا النوع من الملفات لا يدعم المعاينة المباشرة.</p>
-                        <a href="${url}" target="_blank" style="display:inline-block; background:var(--accent-color); color:white; padding:10px 20px; border-radius:10px; text-decoration:none; margin-top:10px;">تحميل الملف الآن</a>
-                    </div>`;
-            }
-        }
-
-        async function executeAddLink() {
-            const name = document.getElementById('linkNameInput').value.trim();
-            const url = document.getElementById('linkUrlInput').value.trim();
-            if(!name || !url) { alert("يرجى تعبئة جميع الحقول"); return; }
-
-            const fileName = `[روابط تعليمية] ${name}.url`;
-            const content = btoa(url); 
-            const status = document.getElementById('upload-status');
-            status.innerHTML = '⏳ جاري الحفظ...';
-
-            try {
-                const res = await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/contents/${CONFIG.path}/${encodeURIComponent(fileName)}`, {
-                    method: 'PUT', headers: { 'Authorization': `token ${getStoredToken()}` },
-                    body: JSON.stringify({ message: `Add Link: ${name}`, content, branch: CONFIG.branch })
-                });
-                if (res.ok) { 
-                    status.innerHTML = "✅ تم الإضافة بنجاح"; 
-                    closeModal('linkModal'); 
-                    document.getElementById('linkNameInput').value = '';
-                    document.getElementById('linkUrlInput').value = '';
-                    loadFromGithub(); 
-                } else {
-                    status.innerHTML = "❌ فشل الإضافة";
-                }
-            } catch (e) { status.innerHTML = "❌ خطأ في الاتصال"; }
-        }
-
-        function toggleStar(e, name) {
-            e.stopPropagation();
-            if (favorites.includes(name)) favorites = favorites.filter(f => f !== name);
-            else favorites.push(name);
-            localStorage.setItem('file_stars', JSON.stringify(favorites));
-            handleSearchOrFilter();
-        }
-
-        function openDeleteModal(e, name, sha) { e.stopPropagation(); deleteTarget = { name, sha }; document.getElementById('deleteMsg').innerText = cleanFileName(name); openModal('deleteModal'); }
-        async function executeDelete() {
-            const res = await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/contents/${CONFIG.path}/${encodeURIComponent(deleteTarget.name)}`, {
-                method: 'DELETE', headers: { 'Authorization': `token ${getStoredToken()}` },
-                body: JSON.stringify({ message: `Delete`, sha: deleteTarget.sha, branch: CONFIG.branch })
-            });
-            if (res.ok) { closeModal('deleteModal'); loadFromGithub(); }
-        }
-
-        function openRenameModal(e, f) { e.stopPropagation(); renameTarget = f; document.getElementById('newNameInput').value = f.name; openModal('renameModal'); }
-        async function executeRename() {
-            const newN = document.getElementById('newNameInput').value.trim();
-            const fRes = await fetch(renameTarget.download_url);
-            const blob = await fRes.blob();
-            const reader = new FileReader();
-            reader.readAsDataURL(blob);
-            reader.onloadend = async () => {
-                const content = reader.result.split(',')[1];
-                const putRes = await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/contents/${CONFIG.path}/${encodeURIComponent(newN)}`, {
-                    method: 'PUT', headers: { 'Authorization': `token ${getStoredToken()}` },
-                    body: JSON.stringify({ message: `Rename`, content, branch: CONFIG.branch })
-                });
-                if (putRes.ok) {
-                    await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/contents/${CONFIG.path}/${encodeURIComponent(renameTarget.name)}`, {
-                        method: 'DELETE', headers: { 'Authorization': `token ${getStoredToken()}` },
-                        body: JSON.stringify({ message: `Cleanup`, sha: renameTarget.sha, branch: CONFIG.branch })
-                    });
-                    closeModal('renameModal'); loadFromGithub();
-                }
-            };
-        }
-
-        function openMoveModal(e, f) { e.stopPropagation(); moveTarget = f; openModal('moveModal'); }
-        async function executeMove() {
-            const folder = document.getElementById('moveFolderSelect').value;
-            const newName = `[${folder}] ${moveTarget.name.replace(/^\[.*?\]\s*/, '')}`;
-            renameTarget = moveTarget;
-            document.getElementById('newNameInput').value = newName;
-            await executeRename();
-            closeModal('moveModal');
-        }
-
-        // --- التعديل المدمج لرفع الملفات ---
-        document.getElementById('upload-input').addEventListener('change', async (e) => {
-            const file = e.target.files[0]; if (!file) return;
-            const status = document.getElementById('upload-status');
-            status.innerHTML = '⏳ جاري الرفع...';
-
-            const existingFile = allFiles.find(f => f.name === file.name);
-            const sha = existingFile ? existingFile.sha : null;
-
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = async () => {
-                try {
-                    const content = reader.result.split(',')[1];
-                    const bodyData = { 
-                        message: `Upload: ${file.name}`, 
-                        content: content, 
-                        branch: CONFIG.branch 
-                    };
-                    if (sha) bodyData.sha = sha;
-
-                    const res = await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/contents/${CONFIG.path}/${encodeURIComponent(file.name)}`, {
-                        method: 'PUT',
-                        headers: { 'Authorization': `token ${getStoredToken()}` },
-                        body: JSON.stringify(bodyData)
-                    });
-
-                    if (res.ok) { 
-                        status.innerHTML = "✅ تم الرفع بنجاح"; 
-                        loadFromGithub(); 
-                    } else {
-                        const err = await res.json();
-                        status.innerHTML = `❌ فشل: ${err.message}`;
-                    }
-                } catch (error) {
-                    status.innerHTML = "❌ خطأ في الاتصال";
-                }
-            };
-        });
-
-        loadFromGithub();
-    </script>
+// ===== البدء =====
+document.documentElement.classList.toggle('dark', store.get('school_theme') === 'dark');
+route();
+(async () => {
+  if (token) try { await check(); admin = true; } catch (x) { if (x.status === 401) { store.del('github_token'); toast('انتهت صلاحية رمز الإدارة، سجّل الدخول من جديد'); } token = ''; }
+  load();
+})();
+}
+</script>
 </body>
 </html>
