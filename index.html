@@ -74,6 +74,10 @@ section+section{margin-top:26px}
 .spin{width:34px;height:34px;margin:0 auto 12px;border:4px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
+.vt{display:flex;gap:8px}
+.vt .btn{flex-direction:column;gap:3px;min-width:62px;min-height:56px;padding:6px 8px;font-size:13px;line-height:1.3}
+.vbar .plain{background:var(--bg)}
+#print{display:none}
 .vbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;gap:10px;padding:12px 0}
 #viewer h1{font-size:24px;line-height:1.4;margin:4px 0 14px;overflow-wrap:anywhere}
 .stage{background:var(--soft);border-radius:16px;padding:8px;min-height:240px}
@@ -98,11 +102,20 @@ dialog .row .btn{flex:1}
 .up{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
 .up label{margin-bottom:6px}.up small{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}.up .warn{color:var(--ink);font-weight:700;margin-top:4px}
 dialog input:read-only:not([type=checkbox]){background:var(--soft)}
+.sh{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .err{color:var(--red);font-weight:700}
 .dark .err{color:#ffb4ab}
 #toast{position:fixed;z-index:20;bottom:20px;right:16px;left:16px;max-width:480px;margin:0 auto;background:#12302a;color:#fff;border:1px solid #5d8f80;border-radius:16px;padding:14px 18px;text-align:center;font-size:15px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+@media print{
+  body>*:not(#print){display:none!important}
+  html,body{background:#fff!important}
+  #print{display:block}
+  #print img{display:block;width:100%;height:99vh;object-fit:contain;break-after:page;break-inside:avoid}
+  #print img:last-child{break-after:auto}
+}
 </style>
+<style id="page">@page{size:A4;margin:5mm}</style>
 </head>
 <body>
 <header id="top"><div class="wrap">
@@ -125,6 +138,7 @@ dialog input:read-only:not([type=checkbox]){background:var(--soft)}
 <footer><button id="admin">دخول الإدارة</button>برمجة وتطوير NMO © 2026</footer>
 <dialog id="dlg"><form id="form" method="dialog"></form></dialog>
 <div id="toast" role="status" hidden></div>
+<div id="print" aria-hidden="true"></div>
 <input id="pick" type="file" multiple hidden>
 
 <script>
@@ -165,12 +179,15 @@ const count = n => n === 0 ? 'لا ملفات' : n === 1 ? 'ملف واحد' : n
 const size = b => !b ? '' : b < 1048576 ? ar(Math.max(1, Math.round(b / 1024))) + ' ك.ب' : ar((b / 1048576).toFixed(1)).replace('.', '٫') + ' م.ب';
 const INVISIBLE = /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 const norm = s => s.replace(INVISIBLE, '').replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
-const extOf = n => n.includes('.') ? n.split('.').pop().toLowerCase() : '';
+const extOf = n => (n.match(/\.([a-z0-9]{2,5})$/i) || ['', ''])[1].toLowerCase().replace(/^\d+$/, '');
+const guess = new Map(); // نوع الملفات المرفوعة بلا امتداد، يُعرف من محتواها
+const kindOf = n => extOf(n) || guess.get(n) || '';
+const addExt = n => !extOf(n) && guess.get(n) ? '.' + guess.get(n) : '';
 const tagOf = n => (n.replace(INVISIBLE, '').match(/^\[(.*?)\]/) || [])[1];
 const folderOf = n => REAL.includes(tagOf(n)) ? tagOf(n) : GENERAL;
 const bare = n => n.replace(INVISIBLE, '').replace(/^\[.*?\]\s*/, '');
 const label = n => { const b = bare(n), e = extOf(b); return e ? b.slice(0, -(e.length + 1)) || b : b; };
-const typeOf = n => TYPES.find(t => t[0].split(' ').includes(extOf(n))) || ['', extOf(n).slice(0, 4).toUpperCase() || 'ملف', '#4a5a6a', 'أخرى'];
+const typeOf = n => TYPES.find(t => t[0].split(' ').includes(kindOf(n))) || ['', kindOf(n).slice(0, 4).toUpperCase() || 'ملف', '#4a5a6a', 'أخرى'];
 const rawUrl = f => `https://raw.githubusercontent.com/${CONFIG.username}/${CONFIG.repo}/${CONFIG.branch}/${CONFIG.path}/${encodeURIComponent(f.name)}?v=${encodeURIComponent((f.sha || '').slice(0, 10))}`;
 const icon = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 let toastTimer;
@@ -205,23 +222,33 @@ async function mirror() { // مصدر احتياطي عند تجاوز حد طل
 async function load() {
   const c = store.json(CACHE_KEY, null), ok = c && Array.isArray(c.files);
   notice = ''; failed = false;
-  if (ok) { files = c.files; loaded = true; }
-  if (ok && !admin && Date.now() - c.at < FRESH) return render();
-  render();
+  if (ok) files = c.files;
+  const p = new URLSearchParams(location.hash.slice(1)); // ملف مطلوب برابط وغير موجود في النسخة المحفوظة: ننتظر القائمة الجديدة
+  const missing = p.get('d') ? !files.some(f => shortId(f.name) === p.get('d')) : p.get('v') && !files.some(f => f.name === p.get('v'));
+  if (ok && !missing) loaded = true;
+  settle();
+  if (loaded && !admin && Date.now() - c.at < FRESH) return;
   try {
     files = slim(await gh(`/contents/${CONFIG.path}?ref=${CONFIG.branch}`)); save();
   } catch {
     if (!ok) try { files = await mirror(); notice = 'قد لا تظهر الملفات المضافة حديثًا، حدّث الصفحة بعد قليل.'; } catch { failed = true; }
     else notice = 'تعذّر تحديث القائمة الآن، وهذه آخر نسخة محفوظة على جهازك.';
   }
-  loaded = true; render();
+  loaded = true; settle();
 }
+const settle = () => location.hash.startsWith('#d=') ? route() : render();
 
 // ===== التنقل: زر الرجوع في الجوال يعمل =====
 const link = (f, v) => f || v ? '#' + new URLSearchParams({ ...(f ? { f } : {}), ...(v ? { v } : {}) }) : '#';
 function go(f, v) { const h = link(f, v); if ((location.hash || '#') === h) route(); else location.hash = h; }
 function route() {
-  const p = new URLSearchParams(location.hash.slice(1)), f = p.get('f') || '', v = p.get('v') || '';
+  const p = new URLSearchParams(location.hash.slice(1)), id = p.get('d');
+  if (id) { // رابط مشاركة قصير
+    const x = files.find(y => shortId(y.name) === id);
+    if (x || loaded) { history.replaceState(null, '', link(x ? folderOf(x.name) : '', x ? x.name : id)); return route(); }
+    openName = id; return render();
+  }
+  const f = p.get('f') || '', v = p.get('v') || '';
   const nf = REAL.includes(f) || f === ALL || f === FAV ? f : '';
   if (nf !== folder) { type = 'الكل'; $('search').value = ''; }
   const leaving = openName && !v; folder = nf; openName = v;
@@ -239,7 +266,7 @@ function render() {
   if (openName) {
     if (file) return showFile(file);
     job++; shown = '';
-    $('viewer').innerHTML = !loaded ? waiting : `<div class="empty"><b>الملف غير موجود</b>ربما حُذف أو تغيّر اسمه<br><button class="btn" data-home>العودة للرئيسية</button></div>`;
+    $('viewer').innerHTML = !loaded ? waiting : failed ? '<div class="empty"><b>تعذّر تحميل الملف</b>تأكد من الإنترنت ثم أعد المحاولة<br><button class="btn" data-retry>إعادة المحاولة</button></div>' : `<div class="empty"><b>الملف غير موجود</b>ربما حُذف أو تغيّر اسمه<br><button class="btn" data-home>العودة للرئيسية</button></div>`;
     return;
   }
   if (shown) { job++; shown = ''; $('viewer').innerHTML = ''; }
@@ -265,6 +292,7 @@ function listHtml(q) {
   return tools + chips + view.map(f => {
     const n = esc(f.name), [, badge, color] = typeOf(f.name), isUrl = extOf(f.name) === 'url', href = isUrl && linkMap.get(f.name + f.sha), on = favs.includes(f.name);
     if (isUrl && !href) readLink(f);
+    if (!kindOf(f.name)) sniff(f);
     const sub = isUrl ? (multi ? folderOf(f.name) : 'يفتح في صفحة جديدة') : [multi && folderOf(f.name), size(f.size)].filter(Boolean).join('، ');
     const inner = `<span class="badge" style="background:${color}">${esc(badge)}</span><span class="t"><b>${esc(label(f.name))}</b><small>${sub}</small></span>`;
     return `<div class="file"><div class="r">${href ? `<a class="open" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="open" data-open="${n}">${inner}</button>`}
@@ -285,12 +313,27 @@ function readLink(f) { // تُقرأ مسبقًا حتى لا يمنع المت�
   return reading.get(k);
 }
 
+const sniffing = new Set();
+const sniffHead = h => h.startsWith('%PDF') ? 'pdf' : h.startsWith('\x89PNG') ? 'png' : h.startsWith('\xff\xd8\xff') ? 'jpg' : '';
+async function sniff(f) {
+  const k = f.name + f.sha; if (sniffing.has(k)) return; sniffing.add(k);
+  try {
+    const r = await fetch(rawUrl(f)); if (!r.ok) throw 0;
+    const rd = r.body.getReader(), { value } = await rd.read(); rd.cancel();
+    const x = sniffHead(String.fromCharCode(...(value || []).slice(0, 8)));
+    if (x) { guess.set(f.name, x); shown = ''; render(); }
+  } catch { sniffing.delete(k); }
+}
+const MIME = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'video/mp4': 'mp4', 'application/msword': 'doc', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/vnd.ms-excel': 'xls', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/vnd.ms-powerpoint': 'ppt', 'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx' };
+const fileExt = async file => MIME[file.type] || sniffHead(String.fromCharCode(...new Uint8Array(await file.slice(0, 8).arrayBuffer())));
+
 // ===== عرض الملف =====
 let shown = '';
 function showFile(f) {
+  if (!kindOf(f.name)) sniff(f);
   if (shown === f.name + f.sha) return;
-  shown = f.name + f.sha; const me = ++job, ext = extOf(f.name), kind = typeOf(f.name), url = rawUrl(f), isUrl = ext === 'url';
-  $('viewer').innerHTML = `<div class="vbar"><button class="btn plain" data-back>${icon('M9 5l7 7-7 7')}رجوع</button>${isUrl ? '' : `<button class="btn" data-download="${esc(f.name)}">${icon('M12 5v11M7 11l5 5 5-5M5 20h14')}تحميل</button>`}</div><h1></h1><div class="stage"></div>`;
+  shown = f.name + f.sha; const me = ++job, ext = kindOf(f.name), kind = typeOf(f.name), url = rawUrl(f), isUrl = ext === 'url';
+  $('viewer').innerHTML = `<div class="vbar"><button class="btn plain" data-back>${icon('M9 5l7 7-7 7')}رجوع</button><div class="vt">${isUrl ? '' : `<button class="btn plain" data-share="${esc(f.name)}">${icon('M12 15V4M8 7.500L12 3.500l4 4M7 11H5v9h14v-9h-2')}مشاركة</button>${ext === 'pdf' || kind[1] === 'صورة' ? `<button class="btn plain" data-print="${esc(f.name)}">${icon('M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z')}طباعة</button>` : ''}<button class="btn" data-download="${esc(f.name)}">${icon('M12 5v11M7 11l5 5 5-5M5 20h14')}تحميل</button>`}</div></div><h1></h1><div class="stage"></div>`;
   $('viewer').querySelector('h1').textContent = label(f.name);
   const st = $('viewer').querySelector('.stage'), U = esc(url);
   if (isUrl) {
@@ -311,12 +354,13 @@ const loadPdfLib = () => pdfLib ||= new Promise((ok, no) => {
   s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDF + 'build/pdf.worker.min.js'; ok(pdfjsLib); };
   s.onerror = () => { pdfLib = null; no(); }; document.head.append(s);
 });
+const openPdf = (lib, url) => lib.getDocument({ url, isEvalSupported: false, cMapUrl: PDF + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDF + 'standard_fonts/' }).promise;
 async function showPdf(url, st, me) {
   st.innerHTML = waiting;
   let doc;
   try {
     const lib = await loadPdfLib();
-    doc = await lib.getDocument({ url, isEvalSupported: false, cMapUrl: PDF + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDF + 'standard_fonts/' }).promise;
+    doc = await openPdf(lib, url);
     if (me !== job) return doc.destroy();
     const vp = (await doc.getPage(1)).getViewport({ scale: 1 });
     if (me !== job) return doc.destroy();
@@ -341,21 +385,78 @@ async function download(f, b) {
   b.disabled = true; toast('جاري التحميل', true);
   try {
     const r = await fetch(rawUrl(f)); if (!r.ok) throw 0;
-    const u = URL.createObjectURL(await r.blob()), a = Object.assign(document.createElement('a'), { href: u, download: bare(f.name) });
+    const u = URL.createObjectURL(await r.blob()), a = Object.assign(document.createElement('a'), { href: u, download: bare(f.name) + addExt(f.name) });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); toast('تم تحميل الملف');
   } catch { toast('تعذّر التحميل، تأكد من الإنترنت وأعد المحاولة'); }
   b.disabled = false;
 }
 
+// ===== الطباعة: تُجهّز الصفحات صورًا واضحة ثم تُفتح نافذة الطباعة =====
+let printUrls = [];
+const MAX_PRINT = 60;
+async function printFile(f, b) {
+  b.disabled = true; toast('جاري تجهيز الطباعة', true);
+  printUrls.forEach(u => URL.revokeObjectURL(u)); printUrls = []; $('print').replaceChildren();
+  const me = job, add = async blob => { const u = URL.createObjectURL(blob), i = new Image(); printUrls.push(u); i.src = u; await i.decode(); $('print').append(i); return i; };
+  let doc;
+  try {
+    let wide = false;
+    if (kindOf(f.name) === 'pdf') {
+      doc = await openPdf(await loadPdfLib(), rawUrl(f));
+      if (doc.numPages > MAX_PRINT) throw new Error('الملف كبير، حمّله ثم اطبعه من جهازك');
+      for (let n = 1; n <= doc.numPages; n++) {
+        if (me !== job) return;
+        if (doc.numPages > 1) toast(`جاري تجهيز صفحة ${ar(n)} من ${ar(doc.numPages)}`, true);
+        const p = await doc.getPage(n), v0 = p.getViewport({ scale: 1 }), v = p.getViewport({ scale: 2200 / Math.max(v0.width, v0.height) }), c = document.createElement('canvas');
+        if (n === 1) wide = v.width > v.height;
+        c.width = v.width; c.height = v.height;
+        await p.render({ canvasContext: c.getContext('2d'), viewport: v, intent: 'print' }).promise;
+        await add(await new Promise((ok, no) => c.toBlob(x => x ? ok(x) : no(new Error()), 'image/jpeg', 0.94))); c.width = c.height = 0;
+      }
+    } else {
+      const r = await fetch(rawUrl(f)); if (!r.ok) throw new Error();
+      const type = extOf(f.name) === 'svg' ? 'image/svg+xml' : r.headers.get('content-type') || '';
+      const i = await add(new Blob([await r.arrayBuffer()], { type })); wide = i.naturalWidth > i.naturalHeight;
+    }
+    if (me !== job) return;
+    $('page').textContent = `@page{size:A4 ${wide ? 'landscape' : 'portrait'};margin:5mm}`;
+    $('toast').hidden = true;
+    const t = document.title; document.title = label(f.name); addEventListener('afterprint', () => document.title = t, { once: true });
+    window.print();
+  } catch (x) { toast(x.message && /[\u0600-\u06ff]/.test(x.message) ? x.message : 'تعذّر تجهيز الطباعة، حمّل الملف ثم اطبعه'); }
+  finally { b.disabled = false; doc?.destroy(); if (me !== job) $('toast').hidden = true; }
+}
+
+// ===== المشاركة =====
+const shortId = n => { let h = 2166136261; for (const c of n.replace(INVISIBLE, '')) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+function share(f) {
+  const url = location.origin + location.pathname + '#d=' + shortId(f.name), title = label(f.name);
+  ask('مشاركة الملف', `<p>${esc(title)}</p><div class="sh"><button class="btn" type="button" data-sendfile disabled>جاري تجهيز الملف</button>${navigator.share ? '<button class="btn plain" type="button" data-sendlink>إرسال رابط الملف</button>' : ''}<button class="btn plain" type="button" data-copy>نسخ الرابط</button></div>`, '', async () => {});
+  const fb = $('form').querySelector('[data-sendfile]'), sl = $('form').querySelector('[data-sendlink]');
+  const send = async d => { try { await navigator.share(d); $('dlg').close(); } catch (x) { if (x.name !== 'AbortError') toast('تعذّرت المشاركة، جرّب نسخ الرابط'); } };
+  if (sl) sl.onclick = () => send({ title, text: `${title}\nمدرسة تحفيظ القرآن الابتدائية بالبجادية`, url });
+  $('form').querySelector('[data-copy]').onclick = async () => {
+    try { await navigator.clipboard.writeText(url); $('dlg').close(); toast('تم نسخ الرابط'); }
+    catch { ask('انسخ الرابط', `<label>رابط الملف<input dir="ltr" readonly value="${esc(url)}" onfocus="this.select()"></label>`, 'تم', async () => {}); }
+  };
+  if (!navigator.canShare) return fb.remove();
+  const ext = kindOf(f.name), type = Object.keys(MIME).find(k => MIME[k] === ext) || { jpeg: 'image/jpeg', gif: 'image/gif', txt: 'text/plain', csv: 'text/csv', wav: 'audio/wav', webm: 'video/webm' }[ext] || '';
+  const name = bare(f.name) + addExt(f.name);
+  if (!type || !navigator.canShare({ files: [new File(['x'], name, { type })] })) return fb.remove();
+  fetch(rawUrl(f)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { // يُجهّز مسبقًا حتى تفتح نافذة المشاركة فورًا
+    const file = new File([b], name, { type }); fb.disabled = false; fb.textContent = 'إرسال الملف نفسه'; fb.onclick = () => send({ files: [file], title });
+  }).catch(() => fb.remove());
+}
+
 // ===== النوافذ =====
 let act = null;
 function ask(title, html, okText, fn, red) {
-  $('form').innerHTML = `<h2>${esc(title)}</h2>${html}<p class="err" role="alert" hidden></p><div class="row"><button class="btn ${red ? 'red' : ''}" type="submit">${esc(okText)}</button><button class="btn plain" type="button" data-close>إلغاء</button></div>`;
+  $('form').innerHTML = `<h2>${esc(title)}</h2>${html}<p class="err" role="alert" hidden></p><div class="row">${okText ? `<button class="btn ${red ? 'red' : ''}" type="submit">${esc(okText)}</button>` : ''}<button class="btn plain" type="button" data-close>إلغاء</button></div>`;
   act = fn; $('dlg').showModal();
 }
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); const b = $('form').querySelector('[type=submit]'), er = $('form').querySelector('.err');
-  if (b.disabled) return;
+  if (!b || b.disabled) return;
   b.disabled = true; er.hidden = true;
   try { await act(new FormData($('form'))); $('dlg').close(); } catch (x) { er.textContent = x.message || 'حدث خطأ'; er.hidden = false; }
   b.disabled = false;
@@ -387,10 +488,11 @@ async function renameFile(f, name) { // عملية واحدة: لا يبقى ا�
 const free = name => { if (swap(name)) throw new Error('يوجد ملف بهذا الاسم في المجلد نفسه'); };
 const cleanName = s => { const n = s.replace(INVISIBLE, '').replace(/[\\/:*?"<>|\[\]#%]/g, ' ').replace(/\s+/g, ' ').trim(); if (!n) throw new Error('اكتب اسمًا صحيحًا'); return n; };
 const swap = n => files.find(x => x.name.replace(INVISIBLE, '') === n.replace(INVISIBLE, ''));
-function upload(list, to) { // نافذة التسمية قبل الرفع
+async function upload(list, to) { // نافذة التسمية قبل الرفع
   const full = (n, ext) => `[${to}] ${n}${ext}`, taken = new Set(files.map(f => f.name.replace(INVISIBLE, '')));
-  const items = [...list].map(file => {
-    const b = bare(file.name), ext = extOf(b) ? '.' + b.split('.').pop() : '';
+  const exts = await Promise.all([...list].map(f => extOf(bare(f.name)) ? '' : fileExt(f).catch(() => '')));
+  const items = [...list].map((file, i) => {
+    const b = bare(file.name), ext = extOf(b) ? '.' + b.split('.').pop() : exts[i] ? '.' + exts[i] : '';
     let name; try { name = cleanName(label(file.name)); } catch { name = 'ملف'; }
     const old = !!swap(full(name, ext)), clash = taken.has(full(name, ext));
     let next = name; for (let i = 2; taken.has(full(next, ext)); i++) next = `${name} (${ar(i)})`;
@@ -427,7 +529,7 @@ $('pick').addEventListener('change', e => { const l = [...e.target.files]; e.tar
 
 // ===== الأزرار =====
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, f = files.find(x => x.name === (d.open ?? d.rename ?? d.move ?? d.delete ?? d.download));
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, f = files.find(x => x.name === (d.share ?? d.print ?? d.open ?? d.rename ?? d.move ?? d.delete ?? d.download));
   if (d.folder) go(d.folder);
   else if ('home' in d || b.id === 'home') go('');
   else if (d.open) go(folder, d.open);
@@ -435,7 +537,9 @@ document.addEventListener('click', e => {
   else if (d.type) { type = d.type; render(); }
   else if (d.star) { favs = favs.includes(d.star) ? favs.filter(n => n !== d.star) : [...favs, d.star]; store.set('file_stars', JSON.stringify(favs)); render(); }
   else if (d.download) download(f, b);
-  else if ('retry' in d) { loaded = false; load(); }
+  else if (d.share) share(f);
+  else if (d.print) printFile(f, b);
+  else if ('retry' in d) { loaded = false; files = []; load(); }
   else if ('close' in d) $('dlg').close();
   else if ('upload' in d) $('pick').click();
   else if ('addlink' in d) ask('إضافة رابط', '<label>اسم الرابط<input name="n" required></label><label>الرابط<input name="u" dir="ltr" inputmode="url" placeholder="https://" required></label>', 'حفظ الرابط', async v => {
@@ -444,11 +548,11 @@ document.addEventListener('click', e => {
     const name = `[${LINKS}] ${cleanName(v.get('n'))}.url`; free(name); await put(name, new TextEncoder().encode(u)); toast('تمت إضافة الرابط');
   });
   else if (d.rename) ask('إعادة تسمية', `<label>الاسم الجديد<input name="n" value="${esc(label(f.name))}" required></label>`, 'حفظ', async v => {
-    const tag = tagOf(f.name), ext = extOf(bare(f.name)), name = (tag ? `[${tag}] ` : '') + cleanName(v.get('n')) + (ext ? '.' + ext : '');
+    const tag = tagOf(f.name), ext = extOf(bare(f.name)), name = (tag ? `[${tag}] ` : '') + cleanName(v.get('n')) + (ext ? '.' + ext : addExt(f.name));
     if (name === f.name) return; if (swap(name) !== f) free(name); await renameFile(f, name); toast('تم تغيير الاسم');
   });
   else if (d.move) ask('نقل إلى مجلد', `<p>${esc(label(f.name))}</p><label>المجلد<select name="to">${REAL.map(r => `<option ${r === folderOf(f.name) ? 'selected' : ''}>${r}</option>`).join('')}</select></label>`, 'نقل', async v => {
-    const name = `[${v.get('to')}] ${bare(f.name)}`; if (name === f.name) return; if (swap(name) !== f) free(name); await renameFile(f, name); toast('تم النقل إلى ' + v.get('to'));
+    const name = `[${v.get('to')}] ${bare(f.name)}${addExt(f.name)}`; if (name === f.name) return; if (swap(name) !== f) free(name); await renameFile(f, name); toast('تم النقل إلى ' + v.get('to'));
   });
   else if (d.delete) ask('حذف الملف نهائيًا؟', `<p>${esc(label(f.name))}</p>`, 'حذف', async () => {
     await gh(filePath(f.name), 'DELETE', { message: 'Delete: ' + f.name, sha: f.sha, branch: CONFIG.branch });
